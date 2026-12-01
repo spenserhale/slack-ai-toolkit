@@ -27,3 +27,5 @@ jobs:
       - run: bun run test:node
       - run: bun run test:workerd
       - run: bun run build:example
+      - run: bun run pack:sdk
+      - run: bun run test:package

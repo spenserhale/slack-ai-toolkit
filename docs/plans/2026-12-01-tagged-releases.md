@@ -1,7 +1,7 @@
 ---
 title: "Plan: tagged releases"
 description: "Make v0.1.0 installable with one bun add, from a tarball on GitHub Releases."
-status: in-progress
+status: done
 date: 2026-12-01
 size: bounded
 specs: []

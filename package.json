@@ -12,10 +12,12 @@
     "clean": "rm -rf packages/*/dist dist packages/*/node_modules examples/*/node_modules node_modules",
     "format": "vp fmt",
     "lint": "vp lint",
+    "pack:sdk": "vp pack && bun scripts/stage-release.ts && cd dist/sdk && bun pm pack --destination ..",
     "test": "bun run test:node && bun run test:workerd",
+    "test:package": "scripts/test-package.sh",
     "test:node": "vp test run --project node",
     "test:workerd": "vp test run --project workerd",
-    "typecheck": "tsc --noEmit -p packages/sdk/tsconfig.json && tsc --noEmit -p packages/sdk/tsconfig.tests.json && tsc --noEmit -p examples/worker/tsconfig.json"
+    "typecheck": "tsc --noEmit -p packages/sdk/tsconfig.json && tsc --noEmit -p packages/sdk/tsconfig.tests.json && tsc --noEmit -p examples/worker/tsconfig.json && tsc --noEmit -p scripts/tsconfig.json"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.10.2",

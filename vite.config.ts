@@ -20,6 +20,15 @@ export default defineConfig({
       },
     ],
   },
+  pack: {
+    entry: "packages/sdk/src/index.ts",
+    outDir: "dist/sdk/dist",
+    tsconfig: "packages/sdk/tsconfig.json",
+    platform: "neutral",
+    target: "es2023",
+    dts: { sourcemap: false },
+    sourcemap: true,
+  },
   lint: {},
   fmt: {},
 });

@@ -17,7 +17,7 @@ These keep the package Node-free. The compiler and `packages/sdk/tests/source-gu
 - No secret (token, webhook URL, upload URL) in any error. No `cause` on errors.
 - Never send a write again after a 5xx, network error, or timeout. Waits and retries go through the circuit breaker (`docs/decisions/0003-put-a-circuit-breaker-on-each-method.md`).
 - Erasable TypeScript only: no enums, namespaces, or constructor parameter properties.
-- Export TypeScript source, with no build step. Consumers type-check it under their own settings, so do not name globals that only one set of typings has (such as `BodyInit`).
+- In the repo, export TypeScript source with no build step; only a release is compiled (`docs/decisions/0004-release-a-compiled-tarball-on-github.md`). Source consumers type-check it under their own settings, so do not name globals that only one set of typings has (such as `BodyInit`).
 - Import with `.js` specifiers.
 - Every export has a one-line JSDoc summary and an `@see` link to its Slack doc page. Take limits and payloads from that page, not from memory.
 
@@ -34,6 +34,8 @@ bun run test           # both runs
 bun run test:node
 bun run test:workerd
 bun run build:example  # wrangler deploy --dry-run, no nodejs_compat
+bun run pack:sdk       # the release tarball, in dist/
+bun run test:package   # install and use that tarball
 ```
 
 ## Repo layout
@@ -41,6 +43,7 @@ bun run build:example  # wrangler deploy --dry-run, no nodejs_compat
 - `packages/sdk/src`: the SDK. `signature` and `parse` (inbound), `client`, `circuit`, `methods`, and `respond` (outbound, over `http`), `events`, `interactions`, and `blocks` (types), `builders` and `limits`, `mrkdwn`, `errors`.
 - `packages/sdk/tests`: tests, fixtures from Slack's docs, and `helpers/fake-fetch.ts`.
 - `examples/worker`: the README's Worker.
+- `scripts`: packing a release and testing the tarball.
 
 ## Documentation
 
@@ -59,10 +62,10 @@ Templates: `_template.md` in `docs/specs/`, `docs/decisions/`, and `docs/plans/`
 
 ## Progressive disclosure
 
-Before editing, check whether the task touches one of these areas and read the guide first (a TODO line is a guide not written yet):
+Before editing, check whether the task touches one of these areas and read the guide first:
 
 - Testing: `docs/guides/testing.md`
-- TODO Releases (`docs/guides/releases.md`): versioning, the npm build, and publishing; write it with the first publish
+- Releases, versioning, and the build: `docs/guides/releases.md`
 
 ## Coding standards
 
@@ -81,7 +84,7 @@ A change starts with its plan, committed before any code together with the decis
 
 Before finishing any task:
 
-- Run `bun run typecheck`, `bun run check`, `bun run test`, and `bun run build:example`, and fix failures before declaring done
+- Run `bun run typecheck`, `bun run check`, `bun run test`, `bun run build:example`, and `bun run pack:sdk && bun run test:package`, and fix failures before declaring done
 - Behavior changed: the spec, changelog, and any affected guide changed in the same commit
 - A strong decision was made: its decision record exists
 - If a check was skipped, say why; flag risky assumptions explicitly

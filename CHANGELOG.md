@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-01
+
 ### Added
 
 - `@slack-toolkit/sdk`, with no runtime dependencies and no Node APIs.
@@ -16,3 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `respond` and `postWebhook`.
 - Mrkdwn helpers, Block Kit builders, `LIMITS`, and `truncate`.
 - Example Cloudflare Worker in `examples/worker`.
+- Releases as a compiled tarball on GitHub, installable with `bun add`.
+
+[unreleased]: https://github.com/spenserhale/slack-ai-toolkit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/spenserhale/slack-ai-toolkit/releases/tag/v0.1.0

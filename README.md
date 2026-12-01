@@ -6,13 +6,17 @@ It covers the Slack parts of an app: verify a request, parse it, call the Web AP
 
 ## Install
 
-The package is consumed as TypeScript source from a git submodule, with no build step:
+Each [release](https://github.com/spenserhale/slack-ai-toolkit/releases) has a tarball of compiled JavaScript with type declarations:
+
+```bash
+bun add https://github.com/spenserhale/slack-ai-toolkit/releases/download/v0.1.0/slack-toolkit-sdk-0.1.0.tgz
+```
+
+To use the TypeScript source instead, with no build step, add the repo as a git submodule and its package to your workspace, then run `bun install`:
 
 ```bash
 git submodule add https://github.com/spenserhale/slack-ai-toolkit vendor/slack-ai-toolkit
 ```
-
-Add the package to your workspace, then run `bun install`:
 
 ```jsonc
 // package.json
@@ -72,13 +76,7 @@ async function reply(env: Env, event: AppMentionEvent, question: string): Promis
 }
 ```
 
-The same SDK code runs in Bun and Node 20+. Only the handler around it changes. How the source loads differs by runtime:
-
-| Runtime            | Runs the TypeScript source                                                    |
-| ------------------ | ----------------------------------------------------------------------------- |
-| Cloudflare Workers | Yes, Wrangler bundles it                                                      |
-| Bun                | Yes                                                                           |
-| Node 20+           | Through a bundler, or compiled with `tsc -p packages/sdk/tsconfig.build.json` |
+The same SDK code runs in Bun and Node 20+. Only the handler around it changes. A release loads in all of them. The TypeScript source runs in Bun directly, in a Worker through Wrangler, and in Node through a bundler.
 
 ## Ack within 3 seconds, and dedupe
 
@@ -141,6 +139,8 @@ bun run lint
 bun run check          # format check and lint; add --fix to format
 bun run test           # Node, then workerd
 bun run build:example  # wrangler deploy --dry-run
+bun run pack:sdk       # the release tarball, in dist/
+bun run test:package   # install and use that tarball
 ```
 
 The tests run once in Node and once inside workerd with `@cloudflare/vitest-plugin`. Both runs work under vite-plus, so plain Vitest is not needed. Working on the repo needs Node 22.18 or newer, which is what vite-plus supports.
