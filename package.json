@@ -1,0 +1,27 @@
+{
+  "name": "slack-toolkit",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "build:example": "wrangler deploy --dry-run --config examples/worker/wrangler.jsonc --outdir ../../dist/example-worker",
+    "check": "vp check",
+    "clean": "rm -rf packages/*/dist dist packages/*/node_modules examples/*/node_modules node_modules",
+    "format": "vp fmt",
+    "lint": "vp lint",
+    "test": "bun run test:node && bun run test:workerd",
+    "test:node": "vp test run --project node",
+    "test:workerd": "vp test run --project workerd",
+    "typecheck": "tsc --noEmit -p packages/sdk/tsconfig.json && tsc --noEmit -p packages/sdk/tsconfig.tests.json && tsc --noEmit -p examples/worker/tsconfig.json"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.8.0",
+    "wrangler": "^4.170.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "slack-toolkit-example",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Must stay empty: the SDK runs without nodejs_compat.
+  "compatibility_flags": [],
+}

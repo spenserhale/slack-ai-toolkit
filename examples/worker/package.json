@@ -1,0 +1,11 @@
+{
+  "name": "@slack-toolkit/example-worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@slack-toolkit/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1"
+  }
+}
